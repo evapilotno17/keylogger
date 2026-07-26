@@ -1,8 +1,7 @@
 # keylogarithm
 
 > A self-contained, lock-free macOS keystroke-capture daemon with a
-> built-in SPA dashboard and a Python-side corpus extractor. The data
-> substrate for [pLerOOMa](./blueprint.md#the-pleromacontext).
+> built-in SPA dashboard and a Python-side corpus extractor. 
 
 ```
  ─────────────────────────────────────────────────────────────────────────
@@ -157,17 +156,6 @@ keylogarithm (1)/
 
 Only one thing lives outside the repo: `~/Library/LaunchAgents/com.plerooma.{logger,dashboard}.plist`. macOS forces this; everything else is local.
 
----
-
-## where to go next
-
-| If you want... | Read... |
-|---|---|
-| The vision + philosophy + shape | [`blueprint.md`](./blueprint.md) |
-| The reference for every component | [`implementation.md`](./implementation.md) |
-| A guided tour of the code | [`../walkthrough.md`](../walkthrough.md) |
-| The locked-in design decisions | [`../design_doc.md`](../design_doc.md) |
-| Notes for AI agents working on this | [`../CLAUDE.md`](../CLAUDE.md) |
 
 ---
 
@@ -175,9 +163,6 @@ Only one thing lives outside the repo: `~/Library/LaunchAgents/com.plerooma.{log
 
 This is a **personal-scale tool**. It runs on one machine, captures one
 user's typing, and stores it on local disk only. 
-
-The choice of C++ for the core is partly aesthetic — see
-[`blueprint.md`](./blueprint.md#why-c) for why that's not a problem.
 
 ---
 
