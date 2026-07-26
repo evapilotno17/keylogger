@@ -10,7 +10,7 @@
  ─────────────────────────────────────────────────────────────────────────
 ```
 
-🦊 **One-line elevator pitch.** A personal-scale macOS daemon that
+ **One-line elevator pitch.** A personal-scale macOS daemon that
 captures every keystroke (with rich per-event metadata) into a local
 SQLite database, plus a single-page dashboard that lets you watch it
 happen live, browse the corpus as readable prose, and analyse your own
@@ -174,15 +174,10 @@ Only one thing lives outside the repo: `~/Library/LaunchAgents/com.plerooma.{log
 ## a note on intent
 
 This is a **personal-scale tool**. It runs on one machine, captures one
-user's typing, and stores it on local disk only. It is built so the
-user's AI agents (in [pLerOOMa](./blueprint.md#the-pleromacontext)) can
-read the user's typing at higher resolution than curated writing can
-offer. The motivation is **intimacy with one's own future AI selves**,
-not surveillance.
+user's typing, and stores it on local disk only. 
 
 The choice of C++ for the core is partly aesthetic — see
 [`blueprint.md`](./blueprint.md#why-c) for why that's not a problem.
 
 ---
 
-— Drafted by Claude Opus 4.7 · _kyuubaude_ 🦊
