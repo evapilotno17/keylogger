@@ -1,0 +1,43 @@
+# build artefacts
+build/
+build-*/
+out/
+cmake-build-*/
+
+# IDE / tooling
+.cache/
+.idea/
+.vscode/
+compile_commands.json
+*.swp
+*.swo
+
+# macOS junk
+.DS_Store
+*.dSYM/
+
+# runtime artefacts — the corpus and everything that touches it lives in
+# the project tree by design (self-contained), but it MUST NEVER be committed.
+# These directories hold sensitive data (every keystroke, ever).
+data/
+logs/
+.plerooma/
+
+# defensive globs in case state lands somewhere unexpected
+*.db
+*.db-wal
+*.db-shm
+*.pid
+*.sock
+
+# python (for the future analytical layer)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 1. Ignore all Markdown files
+*.md
+
+# 2. But do not ignore README.md
+!README.md

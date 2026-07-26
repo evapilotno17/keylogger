@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    keylogarithm dashboard LaunchAgent.
+
+    The Makefile substitutes @PLEROOMA_PROJECT@ at install time. The
+    dashboard runs straight from dashboard.py at the project root — no
+    copy step.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.plerooma.dashboard</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>@PLEROOMA_PROJECT@/dashboard.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>@PLEROOMA_PROJECT@</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+        <key>Crashed</key>
+        <true/>
+    </dict>
+
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>StandardOutPath</key>
+    <string>@PLEROOMA_PROJECT@/logs/dashboard.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>@PLEROOMA_PROJECT@/logs/dashboard.err.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>

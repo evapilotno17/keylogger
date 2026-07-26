@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    keylogarithm LaunchAgent template.
+
+    The Makefile's `install` target substitutes @PLEROOMA_PROJECT@ at install
+    time with the absolute project-root path (CURDIR), so launchd points at
+    the binary inside the project tree. Self-contained design: nothing
+    outside the project except this plist (which macOS forces to live at
+    ~/Library/LaunchAgents/).
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.plerooma.logger</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>@PLEROOMA_PROJECT@/build/plerooma-logger</string>
+    </array>
+
+    <!-- Start the daemon with the project root as CWD so the binary's
+         project_dir() resolution is robust even on weird symlink setups. -->
+    <key>WorkingDirectory</key>
+    <string>@PLEROOMA_PROJECT@</string>
+
+    <!-- Run at user login and keep alive only if the process crashes. -->
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+        <key>Crashed</key>
+        <true/>
+    </dict>
+
+    <!-- Restart backoff if it keeps crashing. -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <!-- Logs go alongside the rest of the project's runtime state. -->
+    <key>StandardOutPath</key>
+    <string>@PLEROOMA_PROJECT@/logs/logger.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>@PLEROOMA_PROJECT@/logs/logger.err.log</string>
+
+    <!-- "Interactive" so the agent gets a normal QoS and isn't aggressively throttled. -->
+    <key>ProcessType</key>
+    <string>Interactive</string>
+</dict>
+</plist>
